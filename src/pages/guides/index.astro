@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+const guides = (await getCollection('guides')).filter((g) => !g.data.draft).sort((a, b) => +b.data.published - +a.data.published || a.id.localeCompare(b.id));
+---
+<Base title="Jump Higher and Dunk: Sourced Guides | How2Jump" description="Guides on vertical jump and dunking, written from published studies and official rules. What is known, what is not, and what to do next." path="/guides/">
+  <header class="phead"><div class="wrap">
+    <h1>Guides</h1>
+    <p class="lead">Each guide answers one question about jumping higher or dunking. Every figure comes from a study, an official rule book or a public dataset, listed at the bottom of the page.</p>
+  </div></header>
+  <div class="wrap article">
+    <div class="cards">{guides.map((g) => <a class="card" href={`/guides/${g.id}/`}><b>{g.data.h1 ?? g.data.title}</b><span>{g.data.description}</span></a>)}</div>
+    <AppCard />
+  </div>
+</Base>

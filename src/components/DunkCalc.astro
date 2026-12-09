@@ -1,0 +1,118 @@
+---
+/* Outil « Can I dunk? ». Les calculs sont dans src/lib/dunk.ts (mêmes formules que les pages par taille).
+   `height` (pouces) préremplit la taille ; sinon le paramètre d'URL ?h=70 est lu. */
+interface Props { height?: number }
+const { height = 70 } = Astro.props;
+---
+<div class="tool-wrap">
+<section class="tool" id="calc" data-height={height} aria-label="Dunk calculator">
+  <div class="units" role="group" aria-label="Units">
+    <button type="button" data-unit="in" aria-pressed="true">ft / in</button>
+    <button type="button" data-unit="cm" aria-pressed="false">cm</button>
+  </div>
+  <div class="grid">
+    <div class="f">
+      <label for="c-ft">Your height</label>
+      <div class="row" data-show="in"><input id="c-ft" type="number" inputmode="numeric" min="3" max="8" aria-label="Feet"><input id="c-in" type="number" inputmode="decimal" min="0" max="11.5" step="0.5" aria-label="Inches"></div>
+      <div class="row" data-show="cm" hidden><input id="c-hcm" type="number" inputmode="decimal" min="100" max="240" aria-label="Height in centimeters"></div>
+    </div>
+    <div class="f">
+      <label for="c-vert">Your vertical jump <span data-u></span></label>
+      <input id="c-vert" type="number" inputmode="decimal" min="0" step="0.5" placeholder="optional">
+      <small>Highest point you touch when jumping, minus your standing reach.</small>
+    </div>
+    <div class="f">
+      <label for="c-reach">Standing reach <span data-u></span></label>
+      <input id="c-reach" type="number" inputmode="decimal" min="0" step="0.5" placeholder="if you measured it">
+      <small>Flat feet, one arm up, fingertips on a wall. Leave empty to estimate it.</small>
+    </div>
+    <div class="f">
+      <label for="c-span">Wingspan <span data-u></span></label>
+      <input id="c-span" type="number" inputmode="decimal" min="0" step="0.5" placeholder="optional">
+      <small>Fingertip to fingertip, arms out. Makes the reach estimate more precise.</small>
+    </div>
+    <div class="f">
+      <label for="c-sex">Estimate based on</label>
+      <select id="c-sex"><option value="male">Men's measurements</option><option value="female">Women's measurements</option></select>
+    </div>
+    <div class="f">
+      <label for="c-rim">Rim height</label>
+      <select id="c-rim"><option value="120">10 ft (3.05 m), regulation</option><option value="114">9 ft 6 in (2.90 m)</option><option value="108">9 ft (2.74 m)</option><option value="102">8 ft 6 in (2.59 m)</option><option value="96">8 ft (2.44 m)</option></select>
+    </div>
+  </div>
+  <div class="res" aria-live="polite">
+    <p class="verdict" id="c-verdict"></p>
+    <p class="res-sub" id="c-sub"></p>
+    <div class="stats">
+      <div class="stat"><b id="c-o-reach"></b><span id="c-o-reach-l">Standing reach</span></div>
+      <div class="stat"><b id="c-o-touch"></b><span>Vertical to touch the rim</span></div>
+      <div class="stat"><b id="c-o-dunk"></b><span>Vertical to dunk</span></div>
+    </div>
+    <a class="btn" href="/#download">Get a plan for the missing inches</a>
+  </div>
+</section>
+</div>
+<script>
+  import { CLEAR_IN, needIn, reachErrIn, reachIn, type Sex } from '../lib/dunk';
+  const root = document.getElementById('calc')!;
+  const $ = <T extends HTMLElement = HTMLInputElement>(id: string) => document.getElementById(id) as T;
+  const ft = $('c-ft'), inch = $('c-in'), hcm = $('c-hcm'), vert = $('c-vert'), reach = $('c-reach'), span = $('c-span');
+  const sex = $<HTMLSelectElement>('c-sex'), rim = $<HTMLSelectElement>('c-rim');
+  let unit: 'in' | 'cm' = 'in';
+  const num = (el: HTMLInputElement) => { const v = parseFloat(el.value); return Number.isFinite(v) && v > 0 ? v : 0; };
+  const toIn = (v: number) => (unit === 'cm' ? v / 2.54 : v);
+  const show = (inches: number) => (unit === 'cm' ? Math.round(inches * 2.54) + ' cm' : (Math.round(inches * 10) / 10) + ' in');
+  const feet = (inches: number) => { const v = Math.round(inches * 2) / 2; return unit === 'cm' ? Math.round(inches * 2.54) + ' cm' : Math.floor(v / 12) + "'" + (v - Math.floor(v / 12) * 12) + '"'; };
+
+  function heightIn() { return unit === 'cm' ? num(hcm) / 2.54 : num(ft) * 12 + (parseFloat(inch.value) || 0); }
+  function setHeight(h: number) { ft.value = String(Math.floor(h / 12)); inch.value = String(Math.round((h % 12) * 2) / 2); hcm.value = String(Math.round(h * 2.54)); }
+
+  function update() {
+    const h = heightIn();
+    const verdict = $<HTMLElement>('c-verdict'), sub = $<HTMLElement>('c-sub');
+    if (h < 36 || h > 96) { verdict.textContent = 'Enter your height to start.'; verdict.className = 'verdict'; sub.textContent = ''; return; }
+    const s = sex.value as Sex, sp = toIn(num(span)), measured = toIn(num(reach));
+    const r = measured || reachIn(h, s, sp || undefined);
+    const rimIn = parseFloat(rim.value), touch = needIn(r, rimIn, 0), dunk = needIn(r, rimIn, CLEAR_IN), v = toIn(num(vert));
+    $<HTMLElement>('c-o-reach').textContent = feet(r);
+    $<HTMLElement>('c-o-reach-l').textContent = measured ? 'Reach, measured' : 'Reach, estimated (± ' + show(reachErrIn(s, !!sp)) + ')';
+    $<HTMLElement>('c-o-touch').textContent = show(touch);
+    $<HTMLElement>('c-o-dunk').textContent = show(dunk);
+    verdict.className = 'verdict';
+    if (!v) {
+      verdict.textContent = 'You need about ' + show(dunk) + ' of vertical to dunk.';
+      sub.textContent = 'Add your vertical jump to see how far you are.';
+    } else if (v >= dunk) {
+      verdict.textContent = 'On paper, yes: you jump high enough to dunk.'; verdict.className = 'verdict yes';
+      sub.textContent = 'You clear the dunk line by ' + show(v - dunk) + '. What is left is technique: the approach, and holding on to the ball.';
+    } else if (v >= touch) {
+      verdict.textContent = 'Not yet: you are ' + show(dunk - v) + ' short of a dunk.';
+      sub.textContent = 'You can already touch the rim, with ' + show(v - touch) + ' to spare.';
+    } else {
+      verdict.textContent = 'Not yet: you are ' + show(dunk - v) + ' short of a dunk.';
+      sub.textContent = 'First step: touching the rim, ' + show(touch - v) + ' away.';
+    }
+    if (!measured) sub.textContent += ' Your reach is an estimate: measure it for an exact answer.';
+  }
+
+  function setUnit(u: 'in' | 'cm') {
+    if (u === unit) return;
+    const h = heightIn();
+    const conv = (el: HTMLInputElement) => { const v = num(el); if (v) el.value = String(u === 'cm' ? Math.round(v * 2.54) : Math.round((v / 2.54) * 2) / 2); };
+    [vert, reach, span].forEach(conv);
+    unit = u;
+    if (h) setHeight(h);
+    root.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => (el.hidden = el.dataset.show !== u));
+    root.querySelectorAll<HTMLElement>('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.unit === u)));
+    root.querySelectorAll<HTMLElement>('[data-u]').forEach((el) => (el.textContent = '(' + u + ')'));
+    update();
+  }
+
+  const q = new URLSearchParams(location.search);
+  const h0 = parseFloat(q.get('h') || '') || parseFloat(root.dataset.height || '70');
+  setHeight(h0 >= 36 && h0 <= 96 ? h0 : 70);
+  root.querySelectorAll<HTMLElement>('[data-u]').forEach((el) => (el.textContent = '(in)'));
+  root.querySelectorAll<HTMLElement>('[data-unit]').forEach((b) => b.addEventListener('click', () => setUnit(b.dataset.unit as 'in' | 'cm')));
+  root.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', update));
+  update();
+</script>

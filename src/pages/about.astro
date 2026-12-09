@@ -1,0 +1,19 @@
+---
+import Article from '../layouts/Article.astro';
+import { CONTACT } from '../consts';
+import { PUBLISHED } from '../lib/dunk';
+---
+<Article kind="page" path="/about/" title="About How2Jump and How This Site Is Written" h1="About How2Jump and our method" description="Who makes How2Jump, how the dunk calculator is built, and the rules we follow when we write about jump training: sources read, no promises."
+  published={new Date(PUBLISHED)} updated={new Date(PUBLISHED)}>
+  <h2>Who we are</h2>
+  <p>How2Jump is an iPhone app made by Bsr Labs. It builds a personalized 60-day jump training plan, analyzes your jump with body tracking and includes an AI coach. You can reach us at <a href={'mailto:' + CONTACT}>{CONTACT}</a>.</p>
+  <h2>How we write</h2>
+  <ul>
+    <li>Every figure about training or measurement comes from a study, an official rule book or a public dataset that we opened and read. Sources are listed on each page.</li>
+    <li>When no study answers a question, we say so.</li>
+    <li>We do not promise results. Jump gains differ from one person to the next.</li>
+    <li>Our own assumptions are labeled as assumptions, for example the 6 inches of clearance above the rim used by the <a href="/tools/dunk-calculator/">dunk calculator</a>.</li>
+  </ul>
+  <h2>Not medical advice</h2>
+  <p>This site and the app give general information about athletic training. They do not replace a doctor or a physiotherapist. If you have pain or an injury, see a professional before you train.</p>
+</Article>

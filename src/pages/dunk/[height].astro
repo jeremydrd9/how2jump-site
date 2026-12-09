@@ -1,0 +1,69 @@
+---
+/* Pages générées : « Can you dunk at 5'10? ». Une page par taille de HEIGHTS, chiffres calculés par src/lib/dunk.ts. */
+import Article from '../../layouts/Article.astro';
+import DunkCalc from '../../components/DunkCalc.astro';
+import { CLEAR_IN, COEF, HEIGHTS, PUBLISHED, RIM_IN, cm, ftIn, heightLabel, heightSlug, heightUrl, needIn, r1, reachErrIn, reachIn } from '../../lib/dunk';
+
+export function getStaticPaths() { return HEIGHTS.map((h) => ({ params: { height: heightSlug(h) }, props: { h } })); }
+const { h } = Astro.props as { h: number };
+const L = heightLabel(h);
+const reach = reachIn(h), err = reachErrIn('male');
+const touch = needIn(reach), dunk = needIn(reach, RIM_IN, CLEAR_IN);
+const reachF = reachIn(h, 'female'), dunkF = needIn(reachF, RIM_IN, CLEAR_IN);
+const arms = [-2, 0, 2, 4, 6].map((d) => { const r = reachIn(h, 'male', h + d); return { d, span: h + d, r, touch: needIn(r), dunk: needIn(r, RIM_IN, CLEAR_IN) }; });
+const rims = [120, 114, 108, 96].map((rim) => ({ rim, touch: needIn(reach, rim), dunk: needIn(reach, rim, CLEAR_IN) }));
+const lo = needIn(reach + err, RIM_IN, CLEAR_IN), hi = needIn(reach - err, RIM_IN, CLEAR_IN);
+const i = HEIGHTS.indexOf(h);
+const near = [HEIGHTS[i - 1], HEIGHTS[i + 1]].filter((x) => x !== undefined);
+const sign = (d: number) => (d === 0 ? 'same as height' : (d > 0 ? '+' : '') + d + ' in');
+
+const sources = [
+  { publisher: 'National Basketball Association', title: 'Official Rules, Rule No. 1: Court Dimensions, Equipment', url: 'https://official.nba.com/rule-no-1-court-dimensions-equipment/' },
+  { publisher: 'Penn State Open Design Lab', title: 'ANSUR II: anthropometric survey of US Army personnel, public data files', url: 'https://www.openlab.psu.edu/ansur2/' },
+  { publisher: 'Markovic G, British Journal of Sports Medicine (2007)', title: 'Does plyometric training improve vertical jump height? A meta-analytical review', url: 'https://pubmed.ncbi.nlm.nih.gov/17347316/' },
+];
+const faq = [
+  { q: `Can you dunk at ${L}?`, a: `Yes, if you jump high enough. With an average reach for ${L} (about ${ftIn(reach, true)}), you need a vertical of about ${r1(dunk)} inches (${cm(dunk)} cm) to dunk on a 10 foot rim, counting ${CLEAR_IN} inches of clearance above the rim.` },
+  { q: `How much vertical do you need to touch the rim at ${L}?`, a: `About ${r1(touch)} inches (${cm(touch)} cm) with an average reach of ${ftIn(reach, true)}. Longer arms lower that number, shorter arms raise it.` },
+  { q: `What is the standing reach of someone who is ${L}?`, a: `About ${ftIn(reach, true)} (${cm(reach)} cm) on average, estimated from the ANSUR II measurements of ${COEF.male.n.toLocaleString('en')} men. The typical error is ${r1(err)} inches, so measure yours if you can.` },
+  { q: `Is it harder to dunk at ${L} with short arms?`, a: `Yes. With a wingspan 2 inches shorter than your height, the estimate rises to ${r1(arms[0].dunk)} inches of vertical. With a wingspan 4 inches longer than your height, it falls to ${r1(arms[3].dunk)} inches.` },
+];
+---
+<Article kind="tool" path={heightUrl(h)} title={`Can You Dunk at ${L}? Vertical Jump Needed`} h1={`Can you dunk at ${L}?`}
+  description={`At ${L} (${cm(h)} cm) you need about ${r1(dunk)} inches of vertical to dunk and ${r1(touch)} to touch the rim, with an average reach. See how arm length changes it.`}
+  lead={`Yes, if your vertical jump reaches about ${r1(dunk)} inches (${cm(dunk)} cm). That is the number for an average standing reach at ${L}, on a regulation 10 foot rim. To touch the rim you need about ${r1(touch)} inches.`}
+  published={new Date(PUBLISHED)} updated={new Date(PUBLISHED)} crumbs={[{ name: 'Dunk calculator', url: '/tools/dunk-calculator/' }]} sources={sources} faq={faq}
+  related={[...near.map((x) => ({ title: `Can you dunk at ${heightLabel(x)}?`, url: heightUrl(x) })), { title: 'How long does it take to dunk?', url: '/guides/how-long-does-it-take-to-dunk/' }, { title: 'How tall do you have to be to dunk?', url: '/guides/how-tall-do-you-have-to-be-to-dunk/' }]}>
+  <DunkCalc slot="tool" height={h} />
+
+  <h2 id="numbers">The numbers at {L}</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><th>Height</th><td>{L} ({cm(h)} cm)</td></tr>
+      <tr><th>Estimated standing reach</th><td>{ftIn(reach, true)} ({cm(reach)} cm), give or take {r1(err)} in</td></tr>
+      <tr><th>Vertical to touch the rim</th><td>{r1(touch)} in ({cm(touch)} cm)</td></tr>
+      <tr><th>Vertical to dunk</th><td><strong>{r1(dunk)} in ({cm(dunk)} cm)</strong></td></tr>
+      <tr><th>Likely range for a dunk</th><td>{r1(lo)} to {r1(hi)} in, depending on your reach</td></tr>
+    </tbody>
+  </table></div>
+  <p>The rim is 10 feet (120 inches) above the floor in the NBA rule book. We count {CLEAR_IN} inches of fingertip clearance above it for a dunk, which is a working assumption, not a measured value. The reach is estimated from ANSUR II, a public survey of US Army personnel. With the women's measurements, the reach at {L} is {ftIn(reachF, true)} and the vertical to dunk is {r1(dunkF)} inches.</p>
+
+  <h2 id="arms">How arm length changes it at {L}</h2>
+  <p>Two people who are both {L} do not have the same reach. Wingspan is the simplest way to see it. Here is the estimate when wingspan differs from height. In the survey, the average man's wingspan is about 3% longer than his height, so the average case sits near the "+2 in" row.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Wingspan</th><th>Estimated reach</th><th>To touch the rim</th><th>To dunk</th></tr></thead>
+    <tbody>{arms.map((a) => <tr><td>{ftIn(a.span)} ({sign(a.d)})</td><td>{ftIn(a.r, true)}</td><td>{r1(a.touch)} in</td><td><strong>{r1(a.dunk)} in</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>From the shortest to the longest arms in this table, the vertical you need moves by {r1(arms[0].dunk - arms[4].dunk)} inches. That is why your own measured reach beats any estimate from height.</p>
+
+  <h2 id="rim">On a lower rim</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Rim height</th><th>To touch the rim</th><th>To dunk</th></tr></thead>
+    <tbody>{rims.map((x) => <tr><td>{ftIn(x.rim)} ({(x.rim * 0.0254).toFixed(2)} m)</td><td>{r1(x.touch)} in</td><td><strong>{r1(x.dunk)} in</strong></td></tr>)}</tbody>
+  </table></div>
+  <p>A lower rim is a useful first target: it lets you practice the approach and the grip before you have the full jump.</p>
+
+  <h2 id="training">How far is {r1(dunk)} inches?</h2>
+  <p>Measure your jump first, then compare. If you are {r1(touch)} inches or more, you already touch the rim and the gap to a dunk is {CLEAR_IN} inches. A review of 26 studies found that plyometric training raised jump height by 4.7% to 8.7% on average, depending on the type of jump tested. On a 24 inch vertical, 8.7% is about 2 inches. Larger gaps take more than one training block, and no study tells you how long a dunk takes.</p>
+  <p>See <a href="/guides/how-long-does-it-take-to-dunk/">how long it takes to dunk</a> for what the research does and does not show, and the full <a href="/tools/dunk-calculator/">dunk calculator</a> to enter your own reach.</p>
+</Article>
