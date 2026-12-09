@@ -1,0 +1,162 @@
+{
+ "note": "File des guides de how2jump.com. Ordre = priorité. Statuts : todo, doing, done, draft. Voir seo/PLAYBOOK.md.",
+ "guides": [
+  {
+   "key": "how-tall-do-you-have-to-be-to-dunk",
+   "topic": "How tall do you have to be to dunk",
+   "status": "done",
+   "date": "2026-12-09",
+   "urls": [
+    "/guides/how-tall-do-you-have-to-be-to-dunk/"
+   ]
+  },
+  {
+   "key": "how-to-measure-vertical-jump-at-home",
+   "topic": "How to measure your vertical jump at home",
+   "status": "done",
+   "date": "2026-12-09",
+   "urls": [
+    "/guides/how-to-measure-vertical-jump-at-home/"
+   ]
+  },
+  {
+   "key": "how-long-does-it-take-to-dunk",
+   "topic": "How long does it take to dunk",
+   "status": "done",
+   "date": "2026-12-09",
+   "urls": [
+    "/guides/how-long-does-it-take-to-dunk/"
+   ]
+  },
+  {
+   "key": "good-vertical-jump",
+   "topic": "What is a good vertical jump (by age, sex, sport)",
+   "queries": "what is a good vertical jump; good vertical jump for 15 year old; average vertical jump by age",
+   "cluster": "benchmarks",
+   "status": "todo"
+  },
+  {
+   "key": "jump-higher-basketball",
+   "topic": "How to jump higher for basketball",
+   "queries": "how to jump higher in basketball; how to jump higher to dunk",
+   "cluster": "training",
+   "status": "todo"
+  },
+  {
+   "key": "jump-higher-volleyball",
+   "topic": "How to jump higher for volleyball",
+   "queries": "how to jump higher in volleyball; volleyball vertical jump training",
+   "cluster": "training",
+   "status": "todo"
+  },
+  {
+   "key": "best-exercises-jump-higher",
+   "topic": "Best exercises to jump higher",
+   "queries": "exercises to jump higher; best exercises to dunk",
+   "cluster": "exercises",
+   "status": "todo"
+  },
+  {
+   "key": "jump-higher-at-home",
+   "topic": "How to jump higher at home without equipment",
+   "queries": "how to jump higher at home no equipment; without weights",
+   "cluster": "training",
+   "status": "todo"
+  },
+  {
+   "key": "increase-vertical-10-inches",
+   "topic": "Can you increase your vertical by 10 inches? What studies show",
+   "queries": "how to increase vertical jump by 10 inches",
+   "cluster": "training",
+   "status": "todo"
+  },
+  {
+   "key": "free-vertical-jump-program",
+   "topic": "Free vertical jump program: what a good one contains",
+   "queries": "vertical jump program free; vertical jump program pdf",
+   "cluster": "programs",
+   "status": "todo"
+  },
+  {
+   "key": "grab-rim-to-dunk",
+   "topic": "I can grab the rim, how do I dunk?",
+   "queries": "how to dunk if i can grab rim; how long does it take to dunk after touching rim",
+   "cluster": "dunk",
+   "status": "todo"
+  },
+  {
+   "key": "one-foot-vs-two-foot",
+   "topic": "One foot vs two foot jumping",
+   "queries": "one foot vs two foot jumping; how to jump higher off one foot",
+   "cluster": "technique",
+   "status": "todo"
+  },
+  {
+   "key": "squat-to-dunk",
+   "topic": "How much should you squat to dunk?",
+   "queries": "how much should i squat to dunk; squat to dunk calculator",
+   "cluster": "strength",
+   "status": "todo"
+  },
+  {
+   "key": "calf-raises-jump-higher",
+   "topic": "Do calf raises make you jump higher?",
+   "queries": "do calf raises make you jump higher",
+   "cluster": "exercises",
+   "status": "todo"
+  },
+  {
+   "key": "depth-jumps-vs-box-jumps",
+   "topic": "Depth jumps vs box jumps",
+   "queries": "depth jumps vs box jumps; depth jumps vs drop jumps",
+   "cluster": "exercises",
+   "status": "todo"
+  },
+  {
+   "key": "plyometrics-basketball",
+   "topic": "Plyometrics for basketball: where to start",
+   "queries": "plyometrics for basketball; plyometric exercises for jumping",
+   "cluster": "exercises",
+   "status": "todo"
+  },
+  {
+   "key": "jump-higher-in-a-week",
+   "topic": "Can you jump higher in 1 week?",
+   "queries": "how to jump higher in 1 week; in 5 minutes",
+   "cluster": "training",
+   "status": "todo"
+  },
+  {
+   "key": "approach-vs-standing-vertical",
+   "topic": "Approach jump vs standing vertical",
+   "queries": "approach jump vs vertical jump",
+   "cluster": "technique",
+   "status": "todo"
+  },
+  {
+   "key": "palm-basketball-small-hands",
+   "topic": "How to palm a basketball with small hands",
+   "queries": "how to palm a basketball with small hands; to dunk",
+   "cluster": "dunk",
+   "status": "todo"
+  },
+  {
+   "key": "jumpers-knee",
+   "topic": "Jumper's knee: when jump training hurts",
+   "queries": "jumper's knee exercises; jumper's knee treatment",
+   "cluster": "health",
+   "status": "todo"
+  }
+ ],
+ "programmatic": {
+  "dunk_heights": {
+   "live": "5'5 à 6'2 (10 pages)",
+   "next_batch": "4'11 à 5'4 et 6'3 à 6'4 (8 pages), après feu vert de la revue"
+  },
+  "later": [
+   "standing reach by height (15 pages)",
+   "average vertical by age and sex (si normes publiées lues)",
+   "rim height by age and league"
+  ]
+ }
+}

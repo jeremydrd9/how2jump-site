@@ -1,0 +1,62 @@
+# Mode d'emploi de l'agent SEO de how2jump.com
+
+Ce fichier est lu par les tâches planifiées. Il doit suffire à quelqu'un qui n'a aucun souvenir des sessions précédentes.
+Dépôt : `/Users/test/how2jump-site` (branche `main`, mise en ligne automatique par GitHub Actions à chaque push).
+Jérémy a demandé que tout tourne sans lui (9 déc 2026) : tu publies sans attendre de validation, dans les limites ci-dessous.
+Le site est en anglais seulement. L'app How2Jump n'existe que sur iPhone et en anglais.
+
+## Règles qui ne se discutent pas
+
+1. **Sport et santé = sources lues.** Chaque affirmation sur l'entraînement, la mesure du saut, une blessure ou un chiffre vient d'une étude, d'un règlement officiel ou d'un jeu de données public que tu as ouvert et lu pendant la session (PubMed et son API E-utilities, règlements NBA ou FIBA, ANSUR II). Rien de mémoire. Quand tu ne trouves rien, la page le dit : c'est un résultat.
+2. **Pas de promesse.** Jamais de gain chiffré garanti (« add 10 inches in 30 days »), jamais « anyone can dunk », « guaranteed », « secret », « miracle ». Les moyennes des études sont présentées comme des moyennes.
+3. **Nos hypothèses sont annoncées comme telles.** La marge de 6 pouces au-dessus du cercle et l'allonge estimée depuis ANSUR II sont des estimations : dis-le chaque fois que tu les utilises.
+4. **Style.** Jamais de tiret long ni de demi-cadratin. Phrases courtes, mots simples, tutoiement en français si un jour il y a du français (pas avant décision de Jérémy).
+5. **Citations.** Paraphrase les sources. Pas de copie de phrases entières.
+6. **Le contrôle doit passer.** `npm run build` lance `scripts/check-content.mjs` puis la construction. Si ça échoue, corrige. Ne contourne jamais le contrôle. Tu peux ajouter un domaine à la liste des sources seulement s'il s'agit d'un organisme officiel ou d'une revue scientifique.
+7. **Rien d'autre que le site.** Ne touche pas à l'app (`/Users/test/how2dunk`), à la Search Console, aux réglages GitHub ou Namecheap. Ne publie rien ailleurs.
+8. **En cas de doute sérieux** (blessure, mineurs, douleur, complément alimentaire), écris le guide en `draft: true`, note pourquoi dans `seo/LOG.md`, et passe au sujet suivant.
+
+## Normes de rédaction
+
+Les guides doivent être repris tels quels par Google et par les assistants IA : chaque paragraphe a du sens seul.
+
+- **En tête** : `title` de 65 caractères au plus avec la recherche au début ; `description` de 70 à 165 caractères qui donne déjà un élément de réponse ; `lead` qui répond en 1 à 2 phrases ; `summary` de 3 à 6 phrases autonomes avec un fait précis chacune.
+- **Corps** : 1 200 à 2 000 mots (900 minimum technique). 5 à 8 intertitres de niveau 2 formulés comme les recherches réelles. Chaque section commence par sa réponse. Au moins un tableau et une liste. Les chiffres portent leur unité et leur origine dans la phrase (« dans une revue de 26 études »).
+- **Notre différence** : un chiffre recalculé par nous (avec `src/lib/dunk.ts` ou ANSUR II), ou une section « ce que personne n'a montré ». Sans cela le guide n'apporte rien.
+- **Fin** : FAQ de 5 à 7 questions tirées des suggestions Google, réponses de 2 à 4 phrases ; 4 à 15 sources aux titres exacts ; au moins 3 liens internes avec une ancre descriptive (outil `/tools/dunk-calculator/`, pages `/dunk/5-10/` etc., autres guides).
+- **L'app, deux ou trois fois**, en encadré (`> **Accroche.** Texte.`), rattachée à ce que le lecteur vient de lire. Le premier encadré contient un lien vers `/#download`. Fonctions réelles à citer, et seulement celles-là : plan personnalisé de 60 jours, entraînements quotidiens, analyse du saut par suivi du corps (abonnement), coach IA, suivi des progrès. Jamais de promesse de gain.
+
+## Écrire un guide
+
+1. Prends le premier sujet `todo` de `seo/backlog.json`. Passe-le à `doing`.
+2. **Demande** : suggestions Google en anglais (`curl -s -A 'Mozilla/5.0' 'https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=REQUETE'`), sur la requête du sujet et ses variantes (« how », « can », « does », « vs », la requête suivie d'une espace). Note les formulations exactes : elles donnent le titre, les intertitres et la FAQ.
+3. **Sources** : cherche et lis 4 à 15 sources. PubMed : `esearch` puis `efetch` en `rettype=abstract` pour lire les résumés. Relève tailles d'échantillon, chiffres, limites.
+4. **Modèle** : lis `src/content/guides/how-long-does-it-take-to-dunk.md` pour le ton et la structure.
+5. **Fichier** : `src/content/guides/<slug>.md`, slug calqué sur la recherche principale. `related` liste 2 slugs de guides existants.
+6. **Publier** : `npm run build`, puis `git add -A ':!.DS_Store'`, commit en anglais (`feat: guide, <sujet>` puis une ligne vide et `Co-Authored-By: Claude <noreply@anthropic.com>`), `git push origin main`. Attends le déploiement (`gh run watch`), puis vérifie que l'adresse répond 200.
+7. **Tracer** : dans `seo/backlog.json`, passe le sujet à `done` avec la date et l'adresse. Ajoute une ligne à `seo/LOG.md` : date, ce qui est publié, ce qui est resté sans source.
+
+Un guide par exécution. Mieux vaut un guide en `draft: true` qu'un guide bâclé.
+
+## Pages générées
+
+- **Dunk par taille** : `HEIGHTS` dans `src/lib/dunk.ts`. En ligne : 65 à 74 pouces (5'5 à 6'2). Prochain lot : 59 à 64 et 75 à 76 (8 pages). Uniquement après feu vert de la revue.
+- **Plus tard** (chacune demande un outil ou des normes sourcées) : allonge par taille, détente moyenne par âge et sexe, hauteur du panier par âge.
+- Un lot nouveau n'arrive jamais avant que le précédent soit indexé (règle des 70 %).
+
+## Revue hebdomadaire
+
+1. **Search Console** : si un connecteur donne accès aux données de how2jump.com (Pushrank, ou les outils GSC d'Ahrefs), lis-les en lecture seule : pages, puis requêtes. Sinon écris-le dans le rapport, ne devine aucun chiffre, garde le rythme de la semaine précédente.
+2. **Indexation** : parmi les adresses du sitemap (`https://how2jump.com/sitemap.xml`) publiées depuis plus de 14 jours, compte celles qui ont au moins une impression.
+3. **Rythme** :
+   - jusqu'au 6 janvier 2027 : 2 guides par semaine, aucun nouveau lot de pages générées ;
+   - ensuite, 70 % ou plus d'indexation : prochain lot de pages générées et 3 guides par semaine ;
+   - entre 40 et 70 % : 2 guides par semaine, pas de lot ;
+   - moins de 40 % : pas de nouvelle page générée, on enrichit les pages existantes les plus pauvres.
+4. Remonte dans la file les sujets voisins des recherches hors marque qui reçoivent des impressions.
+5. Garde au moins 10 sujets `todo`. Pour en trouver : suggestions Google sur « how to jump higher … », « can you dunk … », « vertical jump … », « does X make you jump higher ».
+6. Écris `seo/reports/AAAA-MM-JJ.md` (chiffres, pages publiées, décision de rythme, sujets ajoutés, problèmes), une ligne au journal, commit et push.
+
+## Ce qui est en ligne (au 9 déc 2026)
+
+Accueil, outil `/tools/dunk-calculator/`, 10 pages `/dunk/<taille>/`, 3 guides, À propos, confidentialité, conditions. Note de domaine Ahrefs : 0. Concurrents spécialisés : 7 à 28 de note ; calculateurs généralistes (Omni Calculator 83, The Hoops Geek 51). Plan complet : `STRATEGIE-SEO.md`.
