@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import body from '../legal/terms.html?raw';
+---
+<Base title="Terms and Conditions | How2Jump" description="How2Jump Terms and Conditions: how the How2Jump iPhone app by Bsr Labs handles your account, training data and subscriptions." path="/terms/">
+  <div class="wrap article legal" set:html={body} />
+</Base>

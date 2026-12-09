@@ -189,3 +189,4 @@ details p{margin:10px 0 0;color:var(--mut)}
 .hero:before{content:"";position:absolute;right:-180px;top:-120px;width:760px;height:760px;border:1px solid rgba(255,138,52,.16);border-radius:50%;pointer-events:none}
 .hero:after{content:"";position:absolute;right:-60px;top:0;width:520px;height:520px;border:1px solid rgba(255,138,52,.1);border-radius:50%;pointer-events:none}
 .hero-in{position:relative;z-index:1}
+.legal{padding-top:36px}.legal .container,.legal section{max-width:none}

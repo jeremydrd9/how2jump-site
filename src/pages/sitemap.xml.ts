@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const last = guides.map((g) => iso(g.data.updated)).sort().pop() ?? PUBLISHED;
   const urls: [string, string, number][] = [
-    ['/', last, 1.0], ['/tools/dunk-calculator/', PUBLISHED, 0.9], ['/guides/', last, 0.8], ['/about/', PUBLISHED, 0.3],
+    ['/', last, 1.0], ['/tools/dunk-calculator/', PUBLISHED, 0.9], ['/guides/', last, 0.8], ['/about/', PUBLISHED, 0.3], ['/privacy/', PUBLISHED, 0.2], ['/terms/', PUBLISHED, 0.2],
     ...HEIGHTS.map((h) => [heightUrl(h), PUBLISHED, 0.6] as [string, string, number]),
     ...guides.map((g) => [`/guides/${g.id}/`, iso(g.data.updated), 0.7] as [string, string, number]),
   ];
