@@ -33,7 +33,11 @@
    "topic": "What is a good vertical jump (by age, sex, sport)",
    "queries": "what is a good vertical jump; good vertical jump for 15 year old; average vertical jump by age",
    "cluster": "benchmarks",
-   "status": "doing"
+   "status": "done",
+   "date": "2026-12-11",
+   "urls": [
+    "/guides/what-is-a-good-vertical-jump/"
+   ]
   },
   {
    "key": "jump-higher-basketball",
